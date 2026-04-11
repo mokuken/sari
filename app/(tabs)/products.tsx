@@ -1,6 +1,15 @@
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, SafeAreaView, Platform, StatusBar, FlatList, Image } from 'react-native';
-import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Ionicons } from "@expo/vector-icons";
+import {
+    FlatList,
+    Platform,
+    ScrollView,
+    StatusBar,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 interface Product {
   id: string;
@@ -10,49 +19,49 @@ interface Product {
   stock: number;
   maxStock: number;
   image: string;
-  stockStatus: 'normal' | 'low' | 'critical';
+  stockStatus: "normal" | "low" | "critical";
 }
 
 const mockProducts: Product[] = [
   {
-    id: '1',
-    name: 'Coke 500ml',
-    sku: '0021-CK',
-    price: 35.00,
+    id: "1",
+    name: "Coke 500ml",
+    sku: "0021-CK",
+    price: 35.0,
     stock: 42,
     maxStock: 50,
-    image: '🥤',
-    stockStatus: 'normal',
+    image: "🥤",
+    stockStatus: "normal",
   },
   {
-    id: '2',
-    name: 'Kopiko Blanca',
-    sku: '0492-KP',
-    price: 12.00,
+    id: "2",
+    name: "Kopiko Blanca",
+    sku: "0492-KP",
+    price: 12.0,
     stock: 5,
     maxStock: 50,
-    image: '☕',
-    stockStatus: 'low',
+    image: "☕",
+    stockStatus: "low",
   },
   {
-    id: '3',
-    name: 'SkyFlakes 10pk',
-    sku: '0881-SF',
-    price: 55.00,
+    id: "3",
+    name: "SkyFlakes 10pk",
+    sku: "0881-SF",
+    price: 55.0,
     stock: 88,
     maxStock: 100,
-    image: '🍘',
-    stockStatus: 'normal',
+    image: "🍘",
+    stockStatus: "normal",
   },
   {
-    id: '4',
-    name: 'Ariel Sunrise 70g',
-    sku: '1102-AR',
-    price: 15.00,
+    id: "4",
+    name: "Ariel Sunrise 70g",
+    sku: "1102-AR",
+    price: 15.0,
     stock: 24,
     maxStock: 60,
-    image: '🧴',
-    stockStatus: 'normal',
+    image: "🧴",
+    stockStatus: "normal",
   },
 ];
 
@@ -65,23 +74,23 @@ export default function ProductsScreen() {
 
   const getStockColor = (status: string) => {
     switch (status) {
-      case 'critical':
-        return '#ef4444';
-      case 'low':
-        return '#f87171';
+      case "critical":
+        return "#ef4444";
+      case "low":
+        return "#f87171";
       default:
-        return '#1b8555';
+        return "#1b8555";
     }
   };
 
   const getCardBackground = (status: string) => {
     switch (status) {
-      case 'low':
-        return '#fce4ec';
-      case 'critical':
-        return '#ffebee';
+      case "low":
+        return "#fce4ec";
+      case "critical":
+        return "#ffebee";
       default:
-        return '#fff';
+        return "#fff";
     }
   };
 
@@ -95,24 +104,24 @@ export default function ProductsScreen() {
         <View style={styles.productImage}>
           <Text style={styles.productImageEmoji}>{item.image}</Text>
         </View>
-        
+
         <View style={styles.productInfo}>
           <Text style={styles.productName}>{item.name}</Text>
           <Text style={styles.productSku}>SKU: {item.sku}</Text>
-          
+
           <Text style={styles.productPrice}>₱{item.price.toFixed(2)}</Text>
-          
+
           <View style={styles.progressBarBg}>
-            <View 
+            <View
               style={[
-                styles.progressBarFill, 
-                { width: `${stockPercentage}%`, backgroundColor: statusColor }
-              ]} 
+                styles.progressBarFill,
+                { width: `${stockPercentage}%`, backgroundColor: statusColor },
+              ]}
             />
           </View>
-          
+
           <Text style={[styles.stockStatus, { color: statusColor }]}>
-            {item.stock} IN STOCK {item.stockStatus === 'low' ? '(LOW)' : ''}
+            {item.stock} IN STOCK {item.stockStatus === "low" ? "(LOW)" : ""}
           </Text>
         </View>
       </View>
@@ -120,7 +129,17 @@ export default function ProductsScreen() {
   };
 
   return (
-    <View style={[styles.container, { paddingTop: Math.max(insets.top, Platform.OS === 'android' ? StatusBar.currentHeight || 24 : 0) }]}>
+    <View
+      style={[
+        styles.container,
+        {
+          paddingTop: Math.max(
+            insets.top,
+            Platform.OS === "android" ? StatusBar.currentHeight || 24 : 0,
+          ),
+        },
+      ]}
+    >
       {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerLeft}>
@@ -137,12 +156,17 @@ export default function ProductsScreen() {
         </View>
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+      >
         {/* Hero Banner */}
         <View style={styles.heroBanner}>
           <Text style={styles.heroOverline}>INVENTORY CONTROL</Text>
           <Text style={styles.heroTitle}>Active Products</Text>
-          <Text style={styles.heroSubtitle}>Managing {mockProducts.length} distinct stock items today</Text>
+          <Text style={styles.heroSubtitle}>
+            Managing {mockProducts.length} distinct stock items today
+          </Text>
         </View>
 
         {/* Products List */}
@@ -168,64 +192,64 @@ export default function ProductsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f6f7f9',
+    backgroundColor: "#f6f7f9",
   },
   scrollContent: {
     paddingHorizontal: 20,
     paddingVertical: 20,
   },
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingHorizontal: 20,
     paddingVertical: 16,
-    backgroundColor: '#fff',
-    borderBottomColor: '#f3f4f6',
+    backgroundColor: "#fff",
+    borderBottomColor: "#f3f4f6",
     borderBottomWidth: 1,
     zIndex: 100,
   },
   headerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
   },
   headerTitle: {
     fontSize: 20,
-    fontWeight: '700',
-    color: '#111827',
+    fontWeight: "700",
+    color: "#111827",
   },
   headerRight: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 12,
   },
   iconButton: {
     padding: 4,
   },
   heroBanner: {
-    backgroundColor: '#e6f7ec',
+    backgroundColor: "#e6f7ec",
     borderRadius: 24,
     padding: 24,
     marginBottom: 24,
   },
   heroOverline: {
     fontSize: 10,
-    fontWeight: '700',
-    color: '#1b8555',
+    fontWeight: "700",
+    color: "#1b8555",
     letterSpacing: 1,
     marginBottom: 8,
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
   },
   heroTitle: {
     fontSize: 32,
-    fontWeight: '800',
-    color: '#064e3b',
+    fontWeight: "800",
+    color: "#064e3b",
     marginBottom: 8,
   },
   heroSubtitle: {
     fontSize: 15,
-    color: '#4b5563',
+    color: "#4b5563",
     lineHeight: 22,
   },
   productsList: {
@@ -234,9 +258,9 @@ const styles = StyleSheet.create({
   productCard: {
     borderRadius: 20,
     padding: 16,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 16,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 8,
@@ -246,63 +270,63 @@ const styles = StyleSheet.create({
     width: 120,
     height: 120,
     borderRadius: 20,
-    backgroundColor: '#f3f4f6',
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
+    backgroundColor: "#f3f4f6",
+    alignItems: "center",
+    justifyContent: "center",
+    overflow: "hidden",
   },
   productImageEmoji: {
     fontSize: 60,
   },
   productInfo: {
     flex: 1,
-    justifyContent: 'space-between',
+    justifyContent: "space-between",
   },
   productName: {
     fontSize: 18,
-    fontWeight: '700',
-    color: '#111827',
+    fontWeight: "700",
+    color: "#111827",
     marginBottom: 4,
   },
   productSku: {
     fontSize: 13,
-    color: '#9CA3AF',
+    color: "#9CA3AF",
     marginBottom: 8,
   },
   productPrice: {
     fontSize: 20,
-    fontWeight: '700',
-    color: '#1b8555',
+    fontWeight: "700",
+    color: "#1b8555",
     marginBottom: 8,
   },
   progressBarBg: {
     height: 6,
-    backgroundColor: '#e5e7eb',
+    backgroundColor: "#e5e7eb",
     borderRadius: 3,
     marginBottom: 8,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   progressBarFill: {
-    height: '100%',
+    height: "100%",
     borderRadius: 3,
   },
   stockStatus: {
     fontSize: 12,
-    fontWeight: '700',
-    textTransform: 'uppercase',
+    fontWeight: "700",
+    textTransform: "uppercase",
     letterSpacing: 0.5,
   },
   fab: {
-    position: 'absolute',
+    position: "absolute",
     bottom: 24,
     right: 24,
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: '#1b8555',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
+    backgroundColor: "#1b8555",
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 8,
